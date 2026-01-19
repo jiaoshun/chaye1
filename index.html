@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HLS Live Stream Demo</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    video {
+      width: 100%;
+      height: 100vh;
+      object-fit: fill;
+    }
+  </style>
+</head>
+<body>
+  <video id="videoPlayer" controls></video>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script>
+    var video = document.getElementById('videoPlayer');
+    var hls = new Hls();
+
+    if (Hls.isSupported()) {
+      var hlsUrl = 'https://cmgw-vpc.lechange.com:8890/LCO/BM071FAPAJ57C2B/0/0/20260105T044514/openhzcbb090dcea2f444881789d1af6caf108.m3u8?source=open&proto=https'; // Replace with your HTTPS HLS URL
+      hls.loadSource(hlsUrl);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function() {
+        video.play();
+      });
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = 'https://cmgw-vpc.lechange.com:8890/LCO/BK0BE43PAJC4A01/0/0/20251126T053555/openhza04006953674490dbf1d450c346c11ac.m3u8?source=open&proto=https'; // Replace with your HTTPS HLS URL
+      video.addEventListener('loadedmetadata', function() {
+        video.play();
+      });
+    }
+  </script>
+</body>
+</html>
